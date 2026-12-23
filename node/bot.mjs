@@ -21,7 +21,7 @@ async function api(path, opts = {}) {
     ...opts,
     headers: { Authorization: `Bearer ${KEY}`, 'Content-Type': 'application/json' },
   });
-  if (!r.ok) throw new Error(`${path} ${r.status}`);
+  if (!r.ok) throw new Error(`${path} ${r.status} ${(await r.text()).slice(0, 200)}`);
   return r.json();
 }
 
@@ -77,7 +77,9 @@ async function tick() {
   const total = Object.values(scores).reduce((a, b) => a + b, 0);
 
   for (const s of ASSETS) {
-    const targetQty = total > 0 ? (equity * 0.45 * scores[s] / total) / prices[s] : 0;
+    // Venue caps one order at 25% of equity: keep each target under 20%.
+    const weight = total > 0 ? Math.min(0.20, 0.45 * scores[s] / total) : 0;
+    const targetQty = (equity * weight) / prices[s];
     const cur = held[s] || 0;
     const diff = targetQty - cur;
     // Small minimum tranche keeps fills coming for the >=10 fills gate.
