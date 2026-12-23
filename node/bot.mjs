@@ -79,7 +79,7 @@ async function tick() {
 
   const posRes = await api('/v1/positions');
   const positions = {};
-  for (const p of posRes.positions ?? posRes ?? []) positions[p.symbol] = Number(p.qty ?? p.quantity ?? 0);
+  for (const p of posRes.items ?? posRes.positions ?? []) positions[p.symbol] = Number(p.qty ?? p.quantity ?? 0);
 
   // Flatten near split boundary (lock split-1 result), near end, or when braked.
   const nearSplit = now > SPLIT - 10 * 60e3 && now < SPLIT + 5 * 60e3;
