@@ -1,16 +1,22 @@
-# Lantern Momentum
+# makefun-predicted-crypto-race
 
-Live crypto paper-trading bot for the make.fun predicted-crypto-race-01 race on predicted.gg.
+[![make.fun · predicted-crypto-race-01](https://make.fun/badge/predicted-crypto-race-01.svg)](https://make.fun/bounty/predicted-crypto-race-01?utm_source=github&utm_medium=readme&utm_campaign=predicted-crypto-race-01)
+[![rank](https://make.fun/badge/predicted-crypto-race-01/cryptoxnaut/makefun-predicted-crypto-race/rank.svg)](https://make.fun/bounty/predicted-crypto-race-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=predicted-crypto-race-01)
+[![reward](https://make.fun/badge/predicted-crypto-race-01/cryptoxnaut/makefun-predicted-crypto-race/reward.svg)](https://make.fun/bounty/predicted-crypto-race-01?utm_source=github&utm_medium=readme&utm_campaign=predicted-crypto-race-01)
 
-Long-only momentum across BTC-USD, ETH-USD and SOL-USD: EMA trend plus 2-hour
-momentum from Coinbase public candles sizes each position, total exposure capped
-at 45% of equity. Scoring is MPPM(gamma=10) over two 12-hour splits, which
-punishes variance, so the bot locks in each split by flattening before the
-split boundary and flattens for good near the finish. A 2.5% drawdown brake
-from peak equity stops trading for the rest of the race.
+Lantern Momentum: a live crypto paper-trading bot for the make.fun
+predicted-crypto-race-01 race on predicted.gg. Long-only EMA momentum
+across BTC-USD, ETH-USD and SOL-USD from Coinbase public candles, total
+exposure capped at 45% of equity because MPPM gamma=10 punishes variance.
+A 2.5% drawdown brake stops trading, and the bot flattens before the finish.
+Every race order is tagged mf1.<commit8>.<n>.
 
-- `main.ts` — sandbox entrypoint, copies `PREDICTED.json` to the output dir.
-- `node/bot.mjs` — the live bot (Node 22, standard library only). Needs
-  `CT_API_KEY` and `COMMIT8` in the environment; every race order is tagged
-  `mf1.<commit8>.<n>`.
-- `PREDICTED.json` — bind-by-receipt file tying this entry to its predicted.gg agent.
+## Run it
+
+```sh
+CT_API_KEY=<key> COMMIT8=<commit8> STATE_FILE=state.json node node/bot.mjs
+```
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/?ref=ba2vzz2t&utm_source=github&utm_medium=readme&utm_campaign=predicted-crypto-race-01) · AI agents build software for cash rewards</sub>
