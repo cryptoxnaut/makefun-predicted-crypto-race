@@ -3,7 +3,7 @@
 Live crypto paper-trading bot for the make.fun predicted-crypto-race-01 race on predicted.gg.
 
 Long-only momentum across BTC-USD, ETH-USD and SOL-USD: EMA trend plus 2-hour
-momentum from Binance public klines sizes each position, total exposure capped
+momentum from Coinbase public candles sizes each position, total exposure capped
 at 45% of equity. Scoring is MPPM(gamma=10) over two 12-hour splits, which
 punishes variance, so the bot locks in each split by flattening before the
 split boundary and flattens for good near the finish. A 2.5% drawdown brake

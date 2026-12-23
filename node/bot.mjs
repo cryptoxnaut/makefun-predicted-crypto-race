@@ -41,9 +41,10 @@ async function api(path, opts = {}) {
 }
 
 async function klines(symbol) {
-  const r = await fetch(`https://api.binance.com/api/v3/klines?symbol=${symbol}&interval=5m&limit=120`);
-  if (!r.ok) throw new Error(`binance ${symbol} ${r.status}`);
-  return (await r.json()).map(k => Number(k[4])); // closes
+  // Coinbase public candles: [time, low, high, open, close, volume], newest first.
+  const r = await fetch(`https://api.exchange.coinbase.com/products/${symbol}/candles?granularity=300`, { headers: { 'User-Agent': 'lantern-momentum/1.0' } });
+  if (!r.ok) throw new Error(`coinbase ${symbol} ${r.status}`);
+  return (await r.json()).slice(0, 120).reverse().map(k => Number(k[4])); // closes, oldest first
 }
 const ema = (xs, p) => { const k = 2 / (p + 1); let e = xs[0]; for (const x of xs) e = x * k + e * (1 - k); return e; };
 
@@ -87,7 +88,7 @@ async function tick() {
   const flatten = nearSplit || nearEnd || state.braked;
 
   for (const s of SYMBOLS) {
-    const closes = await klines(s.binance);
+    const closes = await klines(s.pred);
     const price = closes.at(-1);
     const held = positions[s.pred] ?? 0;
     const targetUsd = flatten ? 0 : equity * MAX_EXPOSURE * s.weight * signal(closes);
